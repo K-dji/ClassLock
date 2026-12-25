@@ -1,4 +1,4 @@
-# ClassLock v3.0.3
+# ClassLock v3.0.4
 
 局域网机房管控：`teacher.exe` 教师端（窗口标题/顶栏标「【教师端】」），`student.exe` 学生端（窗口标题/托盘标「【学生端】」，橙色 S 图标）。默认教室密码 `teacher123`。
 
