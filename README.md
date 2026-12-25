@@ -1,15 +1,15 @@
-# ClassLock v3.0.2
+# ClassLock v3.0.3
 
 局域网机房管控：`teacher.exe` 教师端（窗口标题/顶栏标「【教师端】」），`student.exe` 学生端（窗口标题/托盘标「【学生端】」，橙色 S 图标）。默认教室密码 `teacher123`。
 
 | 项 | 状态 |
 |---|---|
 | 控制学生电脑 | 支持（教师发起即生效，免二次确认） |
-| 禁用任务管理器 | 支持（HKCU DisableTaskMgr + 0.6s 检测关闭） |
+| 禁用任务管理器 | 支持（进程级 0.6s 关闭；管理员部署后 HKLM 策略彻底禁用） |
 | 默认开机自启 | 支持（HKCU Run） |
 | 无法退出进程 | 支持（仅教室密码 + 签名令牌放行，守护进程拉起） |
 | 教师密码后设置关闭 | 支持（「🔓 密码解除锁定」/「🔒 恢复锁定」） |
 | 新版本自动更新 | 支持（设置勾选「新版本自动更新」，自动下载并重启） |
 
-若本机 HKCU 策略键 ACL 禁止写入，管理员运行 `tools/install_watchdog.bat` 可由计划任务写 HKLM 策略并禁用任务管理器；卸载用 `tools/uninstall_watchdog.bat`。
+彻底禁用：右键管理员运行 `tools/install_watchdog.bat`（SYSTEM 计划任务写 HKLM DisableTaskMgr=1，教师密码关闭保护后自动恢复）；卸载用 `tools/uninstall_watchdog.bat`。
 不适用范围：加密与完整认证、公网穿透、Linux/macOS、内核级防护——该项不适用。
